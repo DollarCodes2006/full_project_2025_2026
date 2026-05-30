@@ -6,6 +6,7 @@ const serviceRouter = require('./router/ServicePackage')
 const paymentRouter = require('./router/Payment')
 const authRouter = require('./router/auth')
 const session = require('express-session')
+const reportRouter = require('./router/report')
 const port =7000
 const app = express()
 
@@ -32,6 +33,7 @@ app.use(carRouter)
 app.use(serviceRouter)
 app.use(paymentRouter)
 app.use(authRouter)
+app.use(reportRouter)
 
 
 app.listen(port, ()=>{
