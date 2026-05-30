@@ -1,6 +1,13 @@
 import React, { useEffect, useState } from 'react'
 import axios from 'axios'
 
+import {
+  Car,
+  Package,
+  CreditCard,
+  Wrench
+} from 'lucide-react'
+
 function Dashboard() {
 
   const [cars, setCars] = useState([])
@@ -44,38 +51,49 @@ function Dashboard() {
 
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
 
-        
-        <div className="bg-white/90 p-6 rounded-2xl shadow-xl text-center">
-          <h2 className="text-xl font-bold text-gray-700 cursor-pointer">Cars</h2>
-          <p className="text-4xl font-bold text-blue-600 mt-3">
+     
+        <div className="bg-white/90 p-6 rounded-2xl shadow-xl text-center hover:scale-105 transition">
+          <Car className="mx-auto text-blue-600" size={40} />
+          <h2 className="text-xl font-bold text-gray-700 mt-3">
+            Cars
+          </h2>
+          <p className="text-4xl font-bold text-blue-600 mt-2">
             {cars.length}
           </p>
         </div>
 
        
-        <div className="bg-white/90 p-6 rounded-2xl shadow-xl text-center">
-          <h2 className="text-xl font-bold text-gray-700 cursor-pointer">Packages</h2>
-          <p className="text-4xl font-bold text-purple-600 mt-3">
+        <div className="bg-white/90 p-6 rounded-2xl shadow-xl text-center hover:scale-105 transition">
+          <Package className="mx-auto text-purple-600" size={40} />
+          <h2 className="text-xl font-bold text-gray-700 mt-3">
+            Packages
+          </h2>
+          <p className="text-4xl font-bold text-purple-600 mt-2">
             {packages.length}
           </p>
         </div>
 
-       
-        <div className="bg-white/90 p-6 rounded-2xl shadow-xl text-center">
-          <h2 className="text-xl font-bold text-gray-700 cursor-pointer" >Payments</h2>
-          <p className="text-4xl font-bold text-green-600 mt-3">
+      
+        <div className="bg-white/90 p-6 rounded-2xl shadow-xl text-center hover:scale-105 transition">
+          <CreditCard className="mx-auto text-green-600" size={40} />
+          <h2 className="text-xl font-bold text-gray-700 mt-3">
+            Payments
+          </h2>
+          <p className="text-4xl font-bold text-green-600 mt-2">
             {payments.length}
           </p>
         </div>
 
-       
-        <div className="bg-white/90 p-6 rounded-2xl shadow-xl text-center">
-          <h2 className="text-xl font-bold text-gray-700 cursor-pointer">Services</h2>
-          <p className="text-4xl font-bold text-pink-600 mt-3">
+     
+        <div className="bg-white/90 p-6 rounded-2xl shadow-xl text-center hover:scale-105 transition">
+          <Wrench className="mx-auto text-pink-600" size={40} />
+          <h2 className="text-xl font-bold text-gray-700 mt-3">
+            Services
+          </h2>
+          <p className="text-4xl font-bold text-pink-600 mt-2">
             {services.length}
           </p>
         </div>
-
 
       </div>
 

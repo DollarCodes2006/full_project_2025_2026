@@ -1,59 +1,121 @@
-import React from 'react'
-import { Link } from 'react-router-dom'
+import axios from "axios";
+import React, { useEffect, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { toast } from "sonner";
+
+import {
+  LayoutDashboard,
+  Package,
+  Car,
+  Wrench,
+  CreditCard,
+  FileText,
+  LogOut,
+  User
+} from "lucide-react";
 
 function Header() {
-  return (
 
+  const navigate = useNavigate();
+  const [user, setUser] = useState(null);
+
+  // GET LOGGED USER
+  const getLoggedUser = async () => {
+    try {
+      const res = await axios.get(
+        "http://localhost:7000/dashboard",
+        { withCredentials: true }
+      );
+
+      setUser(res.data.user);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  // LOGOUT
+  const handleLogout = async () => {
+    try {
+      const res = await axios.get(
+        "http://localhost:7000/logout",
+        { withCredentials: true }
+      );
+
+      toast.success(res.data.message);
+      setUser(null);
+      navigate("/");
+    } catch (error) {
+      toast.error(error.response?.data?.error || "Logout failed");
+    }
+  };
+
+  useEffect(() => {
+    getLoggedUser();
+  }, []);
+
+  return (
     <div className="bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 shadow-lg">
 
-      <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-6 p-5">
+      <div className="max-w-7xl mx-auto flex items-center justify-between p-5 flex-wrap">
 
-        <Link
-          to={'/dashboard'}
-          className="text-white font-semibold hover:bg-white hover:text-purple-600 px-4 py-2 rounded-xl transition duration-300"
-        >
-          Dashboard
-        </Link>
+        {/* LINKS */}
+        <div className="flex gap-4 flex-wrap">
 
-        <Link
-          to={'/package'}
-          className="text-white font-semibold hover:bg-white hover:text-purple-600 px-4 py-2 rounded-xl transition duration-300"
-        >
-          Package
-        </Link>
+          <Link className="flex items-center gap-2 text-white font-semibold" to="/dashboard">
+            <LayoutDashboard size={18} />
+            Dashboard
+          </Link>
 
-        <Link
-          to={'/car'}
-          className="text-white font-semibold hover:bg-white hover:text-purple-600 px-4 py-2 rounded-xl transition duration-300"
-        >
-          Car
-        </Link>
+          <Link className="flex items-center gap-2 text-white font-semibold" to="/package">
+            <Package size={18} />
+            Package
+          </Link>
 
-        <Link
-          to={'/servicePackage'}
-          className="text-white font-semibold hover:bg-white hover:text-purple-600 px-4 py-2 rounded-xl transition duration-300"
-        >
-          Service Package
-        </Link>
+          <Link className="flex items-center gap-2 text-white font-semibold" to="/car">
+            <Car size={18} />
+            Car
+          </Link>
 
-        <Link
-          to={'/payment'}
-          className="text-white font-semibold hover:bg-white hover:text-purple-600 px-4 py-2 rounded-xl transition duration-300"
-        >
-          Payment
-        </Link>
+          <Link className="flex items-center gap-2 text-white font-semibold" to="/servicePackage">
+            <Wrench size={18} />
+            Service
+          </Link>
 
-        <Link
-          to={'/report'}
-          className="text-white font-semibold hover:bg-white hover:text-purple-600 px-4 py-2 rounded-xl transition duration-300"
-        >
-          Report
-        </Link>
+          <Link className="flex items-center gap-2 text-white font-semibold" to="/payment">
+            <CreditCard size={18} />
+            Payment
+          </Link>
+
+          <Link className="flex items-center gap-2 text-white font-semibold" to="/report">
+            <FileText size={18} />
+            Report
+          </Link>
+
+        </div>
+
+      
+        <div className="flex items-center gap-4">
+
+          <div className="flex items-center gap-2 text-white font-bold">
+            <User size={20} />
+            <span>
+              Welcome {user?.username || "User"}
+            </span>
+          </div>
+
+          <button
+            onClick={handleLogout}
+            className="flex items-center gap-2 bg-red-500 hover:bg-red-700 text-white px-4 py-2 rounded-xl"
+          >
+            <LogOut size={18} />
+            Logout
+          </button>
+
+        </div>
 
       </div>
-
     </div>
-  )
+  );
 }
 
-export default Header
+export default Header;
